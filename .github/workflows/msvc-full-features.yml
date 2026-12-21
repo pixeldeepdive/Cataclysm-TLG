@@ -88,7 +88,7 @@ jobs:
         vcpkgDirectory: '${{ runner.workspace }}/b/vcpkg'
         vcpkgGitCommitId: 'a1cae005c39be7b18ba319fced856b68d7276271'
 
-   - name: Integrate vcpkg
+     - name: Integrate vcpkg
       run: |
         vcpkg integrate install --vcpkg-root "$env:RUNNER_WORKSPACE\b\vcpkg"
       env:
