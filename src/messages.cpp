@@ -1,5 +1,11 @@
 #include "messages.h"
 
+#include <chrono>
+#include <ctime>
+#include <fstream>
+#include <iomanip>
+
+
 #include "cached_options.h"
 #include "calendar.h"
 #include "catacharset.h"
@@ -30,6 +36,16 @@
 #include <string>
 
 #include "options.h"
+
+static std::ofstream full_log("gameplay_log.txt", std::ios::app);
+    if (full_log.is_open()) {
+        auto now = std::chrono::system_clock::now();
+        std::time_t now_c = std::chrono::system_clock::to_time_t(now);
+        full_log << "[" << std::put_time(std::localtime(&now_c), "%Y-%m-%d %H:%M:%S") << "] "
+                 << "[" << to_string(calendar::turn) << "] "
+                 << s << "\n";
+    }
+
 
 static const efftype_id effect_drunk( "drunk" );
 static const efftype_id effect_weed_high( "weed_high" );
